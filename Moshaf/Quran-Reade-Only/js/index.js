@@ -17,18 +17,21 @@ let AjzaaName = [{603:'الأول'}, {583:'الثاني'}, {563:'الثالث'},
 {143:'الرابع والعشرون'}, {123:'الخامس والعشرون'}, {103:'السادس والعشرون'}, {83:'السابع والعشرون'},
 {63:'الثامن والعشرون'}, {43:'التاسع والعشرون'}, {23:'الثلاثون'}
 ];
-//Get Names Of Sora
-let data ='';
- fetch('./Api/Soras_Name.json'     ).then(res=>res.json()).then(res=>data=res);
- setTimeout(()=>{
+//Get Names Of Sora (populate when the fetch resolves, not after a fixed
+// 3s guess — on a slow connection the list used to stay empty forever)
+let data = [];
+fetch('./Api/Soras_Name.json')
+  .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+  .then(res => {
+    data = res;
     for(let i in data){
-        let option = document.createElement('option'); 
+        let option = document.createElement('option');
         data[i] && (option.innerText = data[i].sura_name_ar);
         data[i] && (option.value = data[i].page);
         select_Sora.appendChild(option)
     }
-    
-},3000)
+  })
+  .catch(err => console.error('تعذّر تحميل أسماء السور:', err));
 //Set Name Of Jozz In Selector Of Jozz
 for(let i in AjzaaName){
     select_jozz.innerHTML += `<option value=" الجزء ${Object.values(AjzaaName)[i][Object.keys(Object.values(AjzaaName)[i])[0]]}">الجزء ${Object.values(AjzaaName)[i][Object.keys(Object.values(AjzaaName)[i])[0]]}</option>`
@@ -41,18 +44,18 @@ select_jozz.onchange = (e)=>{
         Object.values(AjzaaName)[i][Object.keys(Object.values(AjzaaName)[i])[0]] === Text && (pageNum= Object.keys(Object.values(AjzaaName)[i])[0]);
         localStorage.setItem('page_num_reader', pageNum)
     }
-    pageFlip.flip( +pageNum,'top' | 'bottom')
+    pageFlip.flip( +pageNum,'top')
 }
 //When Select Sora From Dopdown Selector
 select_Sora.onchange = (e)=>{
     pageNum= e.target.value;
-    pageFlip.flip( +pageNum,'top' | 'bottom')
+    pageFlip.flip( +pageNum,'top')
     localStorage.setItem('page_num_reader', pageNum)
 }
 //When Change Input Value To Select Page Number 
 page_number.onchange = (e)=>{
     pageNum =605 - +e.target.value
-    pageFlip.flip( +pageNum,'top' | 'bottom')
+    pageFlip.flip( +pageNum,'top')
     localStorage.setItem('page_num_reader', pageNum)
 }
 
@@ -218,7 +221,6 @@ audio.volume=.5
 pageFlip.on('flip', (e) => {
     localStorage.setItem("Current_page", e.data);
     audio.play()
-    console.log(e.data)
 })
 //Change Status Of Audio Play Or Mute
 Mute.onclick = () => {

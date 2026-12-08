@@ -45,10 +45,12 @@ let  fullscreen           = document.querySelector('.fullscreen'                
 let  iconFull             = document.querySelector('.fullscreen i'                 );
 let  elem                 = document.documentElement;
 
-// Add loading state
-const loading = document.createElement('div');
-loading.classList.add('loading');
-document.body.appendChild(loading);
+// Reuse the loading overlay already in the HTML instead of adding a second empty one
+const loading = document.querySelector('.loading') || document.createElement('div');
+if (!loading.parentNode) {
+  loading.classList.add('loading');
+  document.body.appendChild(loading);
+}
 
 // Improved data fetching with error handling
 async function GetDataBase() {
@@ -75,9 +77,16 @@ async function GetDataBase() {
     Quran_Douri = await douriRes.json();
     
   } catch (error) {
-    throw new Error('Error loading data:', error);
+    // A failed load used to throw an unhandled rejection and leave a blank page;
+    // tell the user instead so they can retry by reloading.
+    console.error('Error loading data:', error);
+    loading.textContent = 'تعذّر تحميل بيانات المصحف، تحقّق من الاتصال بالإنترنت ثم أعد تحميل الصفحة.';
+    loading.dataset.loadError = '1';
+    loading.style.display = 'block';
+    return;
     } finally {
-        loading.style.display = 'none';
+        // Keep the error message visible; hide the overlay only on success.
+        if (!loading.dataset.loadError) loading.style.display = 'none';
       }
     }
     GetDataBase()
@@ -702,7 +711,11 @@ setTimeout(()=>{
       window.location.reload()
   }
   //If User Set Number Of Sora Or Aya Manualy And It Was Wrong Number
-  if(localStorage.getItem('Sora_Number') < 0 || localStorage.getItem('Aya_Number') < 1){
+  // (explicit null check: `null < 1` is true, so the old comparison reloaded
+  // the page once on every first visit when nothing was stored yet).
+  const storedSora = localStorage.getItem('Sora_Number');
+  const storedAya = localStorage.getItem('Aya_Number');
+  if((storedSora !== null && +storedSora < 0) || (storedAya !== null && +storedAya < 1)){
     localStorage.setItem('Sora_Number',0)
     localStorage.setItem('Aya_Number',1)
     window.location.reload()
@@ -1698,7 +1711,11 @@ setTimeout(()=>{
       window.location.reload()
   }
   //If User Set Number Of Sora Or Aya Manualy And It Was Wrong Number
-  if(localStorage.getItem('Sora_Number') < 0 || localStorage.getItem('Aya_Number') < 1){
+  // (explicit null check: `null < 1` is true, so the old comparison reloaded
+  // the page once on every first visit when nothing was stored yet).
+  const storedSora2 = localStorage.getItem('Sora_Number');
+  const storedAya2 = localStorage.getItem('Aya_Number');
+  if((storedSora2 !== null && +storedSora2 < 0) || (storedAya2 !== null && +storedAya2 < 1)){
     localStorage.setItem('Sora_Number',0)
     localStorage.setItem('Aya_Number',1)
     window.location.reload()
@@ -2362,33 +2379,25 @@ function isAudioPlaying(){
 window.addEventListener('error', (e) => {
   console.error('Global error:', e);
   // Log to analytics service
-  
-  // Show user friendly error message
+
+  // Show user friendly error message (without reloading: reloading on every
+  // error loops forever when the error recurs on load).
   const errorMessage = document.createElement('div');
   errorMessage.classList.add('error-message');
   errorMessage.textContent = 'نعتذر : حدث خطأ في تحميل الصفحة نرجو أن تعيد تحميل الصفحة مرة أخري';
   errorMessage.style ='text-align:center;'
-  window.location.reload()
   document.body.appendChild(errorMessage);
 });
 
 // Cleanup function to prevent memory leaks
+// (uses the real audio elements from the top of this file: `audio` / `audio2`.
+// The previous version referenced an `elements` object plus `togglePlayPause`,
+// `playbackTimeout` and `state`, none of which exist in this file, so it
+// threw `ReferenceError: elements is not defined` on mobile load and on unload.)
 function cleanup() {
-  // Remove event listeners
-  elements.playPause.removeEventListener('click', togglePlayPause);
-  
   // Stop audio
-  elements.audio.pause();
-  elements.audio2.pause();
-  
-  // Clear timeouts/intervals
-  clearTimeout(playbackTimeout);
-  
-  // Reset state
-  state.setState({
-    isPlaying: false,
-    currentAya: 1
-  });
+  if (typeof audio !== 'undefined' && audio) audio.pause();
+  if (typeof audio2 !== 'undefined' && audio2) audio2.pause();
 }
 
 // Call cleanup when needed
@@ -2400,10 +2409,6 @@ const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 if (isMobile) {
   // Optimize for mobile
   document.body.classList.add('mobile');
-  
-  // Add touch events
-  elements.playPause.addEventListener('touchstart', (e) => {
-    e.preventDefault();
-    togglePlayPause();
-  });
+  // No play/pause button exists on this page (playback is driven by the
+  // hidden <audio> elements), so there is no touch handler to attach here.
 }

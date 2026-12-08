@@ -1,10 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:wght@400;700&display=swap');
+
+/* نظام مسبحة البصري — رموز موحّدة (AA ≥ 4.5:1) */
+:root {
+  --paper: #F7F3E8;
+  --card: #FFFDF7;
+  --ink: #1C2420;
+  --ink-soft: #3D4741;
+  --line: #D8CDB2;
+  --line-strong: #B9A87E;
+  --emerald: #0B5D3F;
+  --emerald-deep: #083D29;
+  --emerald-ink: #0E3B2E;
+  --gold: #C9A35A;
+  --gold-deep: #7C5E10;
+  --gold-soft: #F3E9CF;
+  --danger: #A3131B;
+  --focus: #0B5D3F;
+  --radius: 12px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --font-ui: 'Almarai', 'Segoe UI', Tahoma, sans-serif;
+  --shadow-soft: 0 2px 6px rgba(28, 36, 32, .12), 0 8px 24px rgba(28, 36, 32, .08);
+}
+
 *{
     padding: 0;
     margin: 0;
     box-sizing: border-box;
 }
+::selection {
+  background-color: var(--emerald);
+  color: #fff;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
 body{
-    background-color: rgb(88, 86, 86);
+    background-color: #1E2A24;
+    color: var(--paper);
+    font-family: var(--font-ui);
     overflow: hidden;
 }
 nav{
@@ -23,27 +60,42 @@ nav{
     &:hover{
         opacity: 1;
     }
-    background-color: rgb(12, 8, 33);
+    &:focus-within{
+        opacity: 1;
+    }
+    background-color: var(--emerald-ink);
+    border-bottom: 2px solid var(--gold);
     select,input,.btn-back{
         width: 15%;
         border-radius: 10px;
         height: 50px;
+        font-family: var(--font-ui);
+        color: var(--ink);
+        background-color: var(--card);
+        border: 1px solid var(--line-strong);
     }
     .btn-back{
     padding: 10px;
     border: none;
     outline: none;
-    background-color: rgb(127, 163, 255);
+    background-color: var(--gold-soft);
     cursor: pointer;
     font-size: larger;
     font-weight: bold;
     position: relative;
+    transition: background-color .2s ease, transform .15s ease;
+    &:hover{
+        background-color: var(--gold);
+    }
+    &:active{
+        transform: translateY(1px);
+    }
     &::before{
         content: '←';
         position: absolute;
         top: 85%;
         left: 10%;
-        color: red;
+        color: var(--danger);
         font-size: 30px;
         font-weight: bold;
         transform: translate(50%,-50%);
@@ -51,7 +103,7 @@ nav{
     }
     >a{
         text-decoration: none;
-        color: rgb(27, 59, 4);
+        color: #1B3A24;
     }
     }
 }
@@ -64,8 +116,8 @@ nav{
         width: 100%;
         min-height: calc(100% +  100px);
         overflow: hidden;
-        border-left: 2px solid rgb(128, 128, 128);
-        box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.5);
+        border-left: 2px solid var(--line-strong);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, .25), 0 12px 32px rgba(0, 0, 0, .35);
         &.--left>img{
             filter: brightness(.9);
         }
@@ -150,4 +202,32 @@ nav{
 }
 #audio{
     display: none;
+}
+
+/* ============================================================
+   نظام مسبحة البصري — تطبيق موحّد (المصحف للقراءة فقط)
+   شريط تمرير من اللوحة + احترام تقليل الحركة.
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #1E2A24;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 8px;
+  border: 2px solid #1E2A24;
+}
+
+html {
+  scrollbar-color: var(--gold) #1E2A24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

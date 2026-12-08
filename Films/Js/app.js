@@ -46,15 +46,22 @@ let data = [
 
 const list = document.getElementById('list_of_films')
 let video  =document.querySelector('.videios_film>video')
+let video_error = document.querySelector('.video-error')
 
 data.map(e=>{
     let option = document.createElement('option')
-    option.value = e
-    option.innerHTML =e
+    option.value = e.trim()
+    option.innerHTML = e.trim()
     list.appendChild(option)
 }
 )
 
 list.addEventListener('change',()=>{
-video.src ='https://dn720402.ca.archive.org/0/items/20200807_20200807_0118/'+ list.value.trim()
+video_error.hidden = true;
+video.src ='https://dn720402.ca.archive.org/0/items/20200807_20200807_0118/'+ encodeURIComponent(list.value.trim())
+})
+
+// A missing archive.org file used to leave a dead player with no message.
+video.addEventListener('error',()=>{
+    if (video.getAttribute('src')) video_error.hidden = false;
 })

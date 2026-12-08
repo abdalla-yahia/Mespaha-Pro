@@ -1,7 +1,41 @@
 
 :root {
   --border-image:url('../images/round-3.avif');
-  --background-color:#f9f0e1
+  --background-color:#f9f0e1;
+  /* نظام مسبحة البصري — رموز موحّدة مع الرئيسية (AA ≥ 4.5:1) */
+  --paper: #F7F3E8;
+  --paper-deep: #EFE6CC;
+  --card: #FFFDF7;
+  --ink: #1C2420;
+  --ink-soft: #3D4741;
+  --muted: #4E5A52;
+  --line: #D8CDB2;
+  --line-strong: #B9A87E;
+  --emerald: #0B5D3F;
+  --emerald-deep: #083D29;
+  --emerald-ink: #0E3B2E;
+  --emerald-soft: #E3EFE7;
+  --gold: #C9A35A;
+  --gold-deep: #7C5E10;
+  --gold-soft: #F3E9CF;
+  --gold-light: #F0D9A0;
+  --danger: #A3131B;
+  --rose: #A3134B;
+  --info: #0B5CAD;
+  --success: #0F7A3D;
+  --focus: #0B5D3F;
+  --radius: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --font-ui: 'Almarai', 'Segoe UI', Tahoma, sans-serif;
+  --font-quran: 'Amiri Quran', 'Amiri', serif;
+  --font-display: 'Amiri', serif;
+  --shadow-soft: 0 2px 6px rgba(28, 36, 32, .12), 0 8px 24px rgba(28, 36, 32, .08);
 
 }
 *{
@@ -12,17 +46,16 @@
 }
 
 body{
-    background-color: #ffffcc;
-    color: black;
-    font-family: 'Amaranth', sans-serif;
-    font-family: "Reem Kufi Fun", sans-serif;
-    font-family: 'Amiri', serif;
+    background-color: var(--paper-deep);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    line-height: 1.7;
     position: relative;
     &::before{
       content: attr(moshaf);
       position: fixed;
       width: 9%;
-      background-color: #73c4ca;
+      background-color: var(--emerald-deep);
       top: 0%;
       left: 46%;
       z-index: 9999;
@@ -30,14 +63,14 @@ body{
       justify-content: center;
       transform: translate(-50%, 3px);
       text-align: center;
-      color: red;
+      color: #FFF7E6;
       font-family: "Reem Kufi Fun", sans-serif;
       border-width: 10px;
       border-style: solid;
       border-color: initial;
       font-weight: bold;
       border-image: var(--border-image) 100 round;
-      
+
       }
   }
 
@@ -65,7 +98,7 @@ top: 150px;
 left: 50%;
 width: 300px;
 height: 100px;
-color: rgba(9, 51, 220, 0.342);
+color: #F7F3E8;
 margin: 150px auto;
 
 
@@ -78,7 +111,7 @@ margin: 150px auto;
     border-radius: 50%;
     top: -120px;
     left: -25px;
-    border: 5px solid red;
+    border: 5px solid var(--gold);
     border-left-color: transparent;
     animation: mo 1s infinite linear;
 }
@@ -1431,4 +1464,222 @@ border-width: 10px;
   top: 17%;
 }
 
+}
+/* ============================================================
+   نظام مسبحة البصري — تطبيق موحّد (صفحة المصحف)
+   قواعد لاحقة بنفس المحددات فتتفوق على القواعد القديمة دون
+   تغيير أي class أو id أو بنية. كل ألوان النص هنا AA (≥4.5:1).
+   نص القرآن يبقى Amiri Quran؛ واجهة التحكم Almarai.
+   ============================================================ */
+
+::selection {
+  background-color: var(--emerald);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 8px;
+  border: 2px solid var(--paper);
+}
+
+html {
+  scrollbar-color: var(--gold) var(--paper);
+}
+
+/* نص القرآن الكريم — يبقى بخط أميري قرآني */
+.ss p,
+.passmalla,
+.passmallaText,
+#tafsesr_box,
+.search_results #search_box > p {
+  font-family: var(--font-quran);
+}
+
+/* --- شريط التنقل العلوي: زمردي داكن موحّد --- */
+.navbar.bg-dark {
+  background-color: var(--emerald-ink) !important;
+  border-bottom: 2px solid var(--gold);
+}
+.navbar i {
+  color: #F7F3E8;
+}
+.navbar span.active {
+  color: var(--gold-light) !important;
+}
+.navbar .progrees {
+  background-color: var(--gold);
+}
+.navbar .progrees::before {
+  color: #fff;
+  background-color: var(--emerald-deep);
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+@media (max-width: 991px) {
+  /* الشريط المخفي بالتمرير يظهر أيضًا بلوحة المفاتيح */
+  .navbar:focus-within {
+    opacity: 1;
+  }
+}
+
+/* --- حقول البحث والقارئ والتكرار --- */
+.navbar #navbarSupportedContent > form .coll-dev input,
+.navbar #navbarSupportedContent > form .coll-dev select {
+  color: var(--rose);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+}
+.search_box .search_input,
+.search_box .search_btn,
+.qaryea_box .select_input,
+.qaryea_box .select_btn,
+.loop_box .btn_loop {
+  font-family: var(--font-ui);
+}
+.search_box .search_input,
+.qaryea_box .select_input {
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+.search_btn,
+.select_btn,
+.btn_loop {
+  background-color: var(--emerald) !important;
+  color: #fff !important;
+}
+.search_btn:hover,
+.select_btn:hover,
+.btn_loop:hover {
+  background-color: var(--emerald-deep) !important;
+}
+.loop_box .btn_loop {
+  color: #fff;
+}
+
+/* --- أزرار التشغيل والخروج --- */
+.play_pause {
+  background-color: var(--emerald);
+  color: #fff;
+  border-radius: var(--radius);
+  transition: background-color .2s ease, transform .15s ease;
+}
+.play_pause:hover {
+  background-color: var(--emerald-deep);
+}
+.play_pause:active {
+  transform: translateY(1px);
+}
+.exit-parent {
+  background-color: var(--rose);
+}
+.exit-parent:hover {
+  background-color: #7A0E35;
+}
+
+/* --- أسهم التنقل بين السور --- */
+.next_prev_sora .nex-prev {
+  color: var(--emerald);
+}
+.next_prev_sora .nex-prev:hover {
+  color: var(--emerald-deep);
+}
+
+/* --- زر ملء الشاشة --- */
+.fullscreen {
+  color: #3D2A6B;
+}
+
+/* --- البسملة وعناوين السور --- */
+.ss .passmalla > .passmallaText {
+  color: var(--danger);
+}
+.ss .passmalla > .passmalla_title {
+  color: #7d0d23;
+}
+
+/* --- مجموعات القراءات في القوائم --- */
+.group-hafs ~ optgroup,
+.group-hafs {
+  background-color: var(--emerald);
+  color: #fff;
+}
+.group-hafs > option:checked {
+  background-color: var(--gold-deep);
+  color: #fff;
+}
+
+/* --- الآيات: تحويم مقروء، ونشط كما هو (أبيض على كحلي داكن) --- */
+.ss p:hover:not(.active, div.parent-simbole, p.sign_of_jozz, p.sign_of_sajda) {
+  color: var(--info);
+  text-shadow: 1px 1px 3px rgba(11, 92, 173, .25);
+}
+span.child-simbole {
+  color: var(--danger);
+}
+p .sign_of_sajda {
+  color: var(--danger) !important;
+}
+
+/* --- الصوت: أشرطة وأيقونات خضراء داكنة --- */
+.volume i.fa-volume-high {
+  color: var(--success);
+}
+.volume i.fa-volume-xmark {
+  color: var(--ink-soft);
+}
+.volume span.active {
+  background-color: var(--emerald);
+}
+.spans span::before {
+  background-color: var(--emerald);
+}
+.spans span.active::before {
+  background-color: var(--emerald);
+}
+
+/* --- صندوق التفسير ونتائج البحث --- */
+.tafsesr_box_parent {
+  color: var(--ink);
+  border-radius: var(--radius);
+}
+.tafsesr_box_parent i {
+  color: var(--danger);
+}
+.tafsesr_box_parent i.mini-max {
+  color: var(--success) !important;
+}
+.tafsesr_box_parent > div.parent-simbole .child-simbole {
+  color: var(--info);
+}
+.search_results #search_box > p .sora-name {
+  color: var(--info);
+}
+.search_results > i,
+.search_results i {
+  color: var(--danger);
+}
+.search_results > div.parent-simbole .child-simbole {
+  color: var(--info);
+}
+
+/* احترام تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

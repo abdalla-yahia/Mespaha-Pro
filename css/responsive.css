@@ -1,0 +1,483 @@
+/* ==========================================================================
+   responsive.css — طبقة التجاوب لموقع مسبحة (Mespaha-Pro)
+   --------------------------------------------------------------------------
+   تُحمَّل بعد ملفات الأنماط الأصلية فتغلّب عليها عند تساوي التخصيص.
+   لا تغيّر أي class أو id ولا تمسّ منطق JS؛ إصلاحات تخطيط ومساحات لمس فقط.
+   الصفحات موسومة بـ body.page-home / .page-films / .page-moshaf /
+   .page-quran-read حتى لا تتسرب قاعدة من صفحة إلى أخرى.
+   المقاسات المستهدفة: 360 / 768 / 1024 / 1440.
+   ========================================================================== */
+
+/* ---------- أساس مشترك لكل الصفحات ---------- */
+
+/* شبكة أمان ضد أي فيض أفقي متبقٍ (الإصلاحات الجذرية أدناه هي الأساس) */
+html,
+body {
+  overflow-x: clip;
+}
+
+body.page-home img,
+body.page-films img,
+body.page-moshaf img,
+body.page-quran-read img,
+body.page-home video,
+body.page-films video,
+body.page-moshaf video,
+body.page-quran-read video {
+  max-width: 100%;
+}
+
+/* تركيز لوحة المفاتيح مرئي دائمًا (الأزرار والعدّاد والروابط) */
+:focus-visible {
+  outline: 3px solid #1b7dd8;
+  outline-offset: 2px;
+}
+
+/* منع تكبير iOS التلقائي عند التركيز على الحقول */
+@media (max-width: 768px) {
+  body.page-home input,
+  body.page-home select,
+  body.page-films input,
+  body.page-films select,
+  body.page-moshaf input,
+  body.page-moshaf select,
+  body.page-quran-read input,
+  body.page-quran-read select {
+    font-size: 16px;
+  }
+}
+
+/* ==========================================================================
+   الصفحة الرئيسية — body.page-home
+   ========================================================================== */
+
+body.page-home {
+  /* مساحة تمرير أسفل الصفحة حتى لا يغطي شريط الصوت الثابت آخر المحتوى */
+  padding-bottom: 84px;
+}
+
+body.page-home .container {
+  padding: clamp(10px, 3vw, 20px);
+}
+
+/* شريط المواقع الجانبي: يفتح بالتركيز أيضًا (لمس/لوحة مفاتيح)، لا بالتحويم فقط */
+body.page-home .sites:focus-within {
+  left: -10px;
+  height: auto;
+  background-color: #dbe4ec;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+}
+body.page-home .sites:hover {
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+}
+body.page-home .sites .sites-child a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+body.page-home .sites .plus-new-link {
+  width: 44px;
+  height: 44px;
+}
+body.page-home .sites .new_site_form_container .new_link_form input {
+  min-height: 44px;
+  width: 100%;
+  max-width: 160px;
+  font-size: 16px;
+}
+body.page-home .sites .new_site_form_container .new_link_form .done_add_site {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 30px;
+}
+
+/* زر إضافة موقع أوضح قليلًا على الشاشات الصغيرة (لسان اللوحة ظاهر أكثر) */
+@media (max-width: 768px) {
+  body.page-home .sites {
+    left: -124px;
+  }
+}
+
+/* شريط الحديث: نص مرن وحشوة أصغر */
+body.page-home .parent-hadeth {
+  padding: 12px;
+}
+body.page-home .hadith,
+body.page-home .rawy,
+body.page-home .num {
+  font-size: clamp(18px, 5vw, 25px);
+}
+
+/* شريط التنبيه المنزلق: لا يقصّ نصه على الشاشات الضيقة */
+@media (max-width: 768px) {
+  body.page-home .notifaction {
+    width: auto;
+    max-width: 92vw;
+    padding: 0 14px;
+    font-size: clamp(18px, 5vw, 25px);
+    white-space: nowrap;
+  }
+}
+
+/* عنوان الأذان المتحرك: لا يخرج عن الشاشة على الموبايل */
+body.page-home .azan-title {
+  font-size: clamp(30px, 11vw, 90px);
+}
+
+/* أيقونتا المصحف والقصص: التفاف بدل الخروج عن العمود */
+body.page-home .moshaf .icons {
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+}
+body.page-home .moshaf .icons img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* الطقس: يتمدد بدل أن يلتف نصه داخل حبة ضيقة */
+@media (max-width: 768px) {
+  body.page-home .weather {
+    width: 100%;
+    max-width: 340px;
+  }
+  body.page-home .w-span-ar {
+    font-size: clamp(18px, 5vw, 25px);
+  }
+  body.page-home .w-span.one {
+    font-size: clamp(28px, 9vw, 45px);
+  }
+}
+
+/* العدّاد: دائرة مرنة بدل 350px الثابتة (كانت تفيض عن عمود 288px عند 360px) */
+body.page-home .counter {
+  width: min(350px, 84vw);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  font-size: clamp(56px, 20vw, 100px);
+}
+body.page-home p.co {
+  font-size: clamp(28px, 8vw, 40px);
+}
+
+/* الأزرار وأشرطة التسبيح: هدف لمس 44px على الأقل */
+body.page-home .buttons .btn,
+body.page-home .videos_ifram .btn,
+body.page-home .tasbeh {
+  min-height: 48px;
+}
+
+/* نافذة تأكيد التصفير: وسط الشاشة ثابتة بدل الخروج عن الطرف عند 360px */
+@media (max-width: 767px) {
+  body.page-home button.btn:last-of-type div.reset-span {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    width: min(300px, 92vw);
+    height: auto;
+    min-height: 100px;
+    max-height: 80vh;
+    overflow: auto;
+    z-index: 10000;
+  }
+  body.page-home button.btn:last-of-type div.reset-span .yes-span,
+  body.page-home button.btn:last-of-type div.reset-span .no-span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 64px;
+    padding: 10px 18px;
+  }
+}
+
+/* شريط الصوت الثابت: يحترم منطقة الأمان أسفل الشاشة */
+body.page-home .videos_ifram audio {
+  bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+/* الراديو: زر تشغيل واختيار ومؤشر صوت بمساحات لمس حقيقية */
+body.page-home .times .Radio_parent .btn-radio {
+  min-height: 44px;
+}
+body.page-home .times .Radio_parent .play_pause {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 18px;
+}
+body.page-home .times .volume {
+  min-height: 44px;
+}
+body.page-home .times .volume span {
+  /* الشريط المرئي يبقى 5px، ومساحة اللمس تتسع بالحشوة دون تغيير الشكل
+     (content-box لأن * { box-sizing: border-box } كان يبتلع الحشوة) */
+  box-sizing: content-box;
+  flex-shrink: 0;
+  padding-inline: 2px;
+  background-clip: content-box;
+}
+body.page-home .times .volume i {
+  padding: 12px 8px;
+  margin: 0 2px;
+}
+
+/* المواقيت */
+body.page-home .times {
+  font-size: clamp(18px, 4.5vw, 25px);
+}
+body.page-home .times .mwaqeet .net-time {
+  height: auto;
+  min-height: 80px;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  padding: 8px 10px;
+  font-size: clamp(1rem, 4vw, 1.3rem);
+}
+body.page-home .times .mwaqeet .pray {
+  /* كان الارتفاع 70px مع حشوة 20px فيقصّ اسم الصلاة من الأعلى حتى على الديسكتوب */
+  height: auto;
+  min-height: 70px;
+  padding: 12px 8px;
+}
+body.page-home .times .mwaqeet .pray .pray-time {
+  padding: 6px 2px;
+  font-size: 1.05rem;
+}
+body.page-home .times .mwaqeet .pray .pray-name {
+  line-height: 1.3;
+}
+body.page-home .wornning-div {
+  /* ارتفاع ثابت 50px كان يقصّ سطر التنبيه الثاني على الموبايل */
+  height: auto;
+  min-height: 50px;
+  font-size: clamp(16px, 4.5vw, 22px);
+  line-height: 1.5;
+}
+body.page-home .times-span {
+  width: auto;
+  min-height: 0;
+  line-height: 1.5;
+  font-size: clamp(22px, 7vw, 35px);
+}
+
+/* بطاقات الصلوات: 3 في الصف على التابلت، و2 على الموبايل */
+@media (max-width: 1024px) {
+  body.page-home .times .mwaqeet .pray {
+    width: calc(100% / 3 - 10px);
+  }
+}
+@media (max-width: 640px) {
+  body.page-home .times .mwaqeet .pray {
+    width: calc(50% - 10px);
+    padding: 10px 6px;
+    font-size: 1rem;
+  }
+  body.page-home .times .mwaqeet .pray .pray-time {
+    padding: 4px 2px;
+    font-size: 0.95rem;
+  }
+}
+
+/* ==========================================================================
+   صفحة القصص — body.page-films
+   ========================================================================== */
+
+body.page-films {
+  padding: 12px;
+  min-height: 100dvh;
+}
+body.page-films .exit-parent {
+  min-height: 44px;
+  padding: 10px 24px;
+}
+body.page-films .exit-parent a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 8px;
+}
+body.page-films #list_of_films {
+  font-size: 16px;
+  min-height: 50px;
+}
+body.page-films .videios_film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+}
+
+/* ==========================================================================
+   صفحة المصحف — body.page-moshaf
+   (الأنماط الأصلية في Moshaf/css/style.css مملوكة لوكيل النظام البصري؛
+   هنا تجاوب ومساحات لمس فقط)
+   ========================================================================== */
+
+/* زر ملء الشاشة: كان 150px فيغطي ربع شاشة الموبايل */
+@media (max-width: 768px) {
+  body.page-moshaf .fullscreen {
+    width: 56px;
+    height: 56px;
+    font-size: 2rem;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+/* أسهم التنقل بين السور: مخفية تمامًا بلا تحويم؛ على اللمس تظهر دائمًا */
+@media (hover: none) {
+  body.page-moshaf .next_prev_sora .nex-prev {
+    font-size: clamp(28px, 7vw, 42px);
+    min-width: 44px;
+  }
+}
+
+/* أهداف لمس داخل شريط المصحف */
+body.page-moshaf .navbar-toggler {
+  min-height: 44px;
+  min-width: 44px;
+}
+body.page-moshaf .navbar .play_pause,
+body.page-moshaf .navbar .exit-parent {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+body.page-moshaf .navbar .search_btn,
+body.page-moshaf .navbar .btn_loop,
+body.page-moshaf .navbar .select_btn {
+  min-height: 44px;
+}
+body.page-moshaf .navbar #Select_jozz,
+body.page-moshaf .navbar #Select_part,
+body.page-moshaf .navbar #Select_sora,
+body.page-moshaf .navbar #Sora,
+body.page-moshaf .navbar #Sora-Aya,
+body.page-moshaf .navbar .search_input,
+body.page-moshaf .navbar .select_input,
+body.page-moshaf .navbar .input_loop,
+body.page-moshaf .navbar #RepeateSelected {
+  min-height: 44px;
+}
+body.page-moshaf .audio_buttons .volume span,
+body.page-moshaf .navbar .volume span {
+  box-sizing: content-box;
+  flex-shrink: 0;
+  padding-inline: 2px;
+  background-clip: content-box;
+}
+body.page-moshaf .audio_buttons .volume i,
+body.page-moshaf .navbar .volume i {
+  padding: 12px 8px;
+  margin: 0 2px;
+}
+
+/* شريط المصحف المنسدل على الموبايل: الحقول صفّان بدل 5 أعمدة ضيقة */
+@media (max-width: 767px) {
+  body.page-moshaf .navbar #navbarSupportedContent > form .coll-dev {
+    width: 48%;
+  }
+  body.page-moshaf .navbar .search_box,
+  body.page-moshaf .navbar .qaryea_box,
+  body.page-moshaf .navbar .loop_box {
+    max-width: 100%;
+    width: 100%;
+  }
+  body.page-moshaf .navbar .spans {
+    width: auto;
+    max-width: 140px;
+  }
+  body.page-moshaf .navbar .audio_buttons {
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+  /* صورة القارئ مطلقة بلا جهة فتقفز خارج الطرف الأيسر عند 360px؛
+     تتدفق داخل الصندوق بدلًا من ذلك */
+  body.page-moshaf .navbar .qaryea_box .qaryea_image {
+    position: static;
+    display: block;
+    margin: 8px auto 0;
+    max-width: 64px;
+  }
+}
+@media (max-width: 480px) {
+  body.page-moshaf .navbar #navbarSupportedContent > form .coll-dev {
+    width: 100%;
+  }
+}
+
+/* نص خطأ التحميل فوق خلفية داكنة كان أسود على أسود تقريبًا */
+body.page-moshaf .loading {
+  color: #ffffff;
+  text-align: center;
+  padding: 24px 16px;
+  line-height: 1.9;
+}
+/* مؤشر التحميل: left:50% مع عرض 300px كان يخرج 120px عن يمين الشاشة عند 360px */
+@media (max-width: 767px) {
+  body.page-moshaf .loading-anim {
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(300px, 86vw);
+    margin-inline: 0;
+  }
+}
+/* رابط "القرآن الكريم" داخل زر الخروج يملأ الزر كاملًا */
+body.page-moshaf .exit-parent a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 8px;
+}
+
+/* ==========================================================================
+   صفحة المصحف للقراءة فقط — body.page-quran-read
+   ========================================================================== */
+
+/* شريط الأدوات: 6 عناصر بعرض 15% كانت تُقصّ نصوصها عند 360px؛
+   تتوزع الآن 3 ثم 2 في الصف مع التفاف وارتفاع تلقائي */
+/* الرابط داخل زر الرجوع يملأ الزر كاملًا حتى تكون مساحة لمسه هي الزر نفسه */
+body.page-quran-read nav .btn-back a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+}
+@media (max-width: 1024px) {
+  body.page-quran-read nav {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 100px;
+    padding: 12px;
+    gap: 8px;
+  }
+  body.page-quran-read nav select,
+  body.page-quran-read nav input,
+  body.page-quran-read nav .btn-back {
+    width: calc(33.333% - 8px);
+    min-height: 48px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 640px) {
+  body.page-quran-read nav select,
+  body.page-quran-read nav input,
+  body.page-quran-read nav .btn-back {
+    width: calc(50% - 8px);
+  }
+}
