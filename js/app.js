@@ -142,29 +142,29 @@ let date = new Date()
 let dd   = date.getDate() - 1
     
   //Get Fajr Time
-  let FAJ1      = await Api().then(res=>(res?.data[dd]?.timings?.Fajr)?.slice(0,2)   )
-  let FAJ2      = await Api().then(res=>(res?.data[dd]?.timings?.Fajr)?.slice(3,5)   )
+  let FAJ1      = await Api()?.then(res=>(res?.data[dd]?.timings?.Fajr)?.slice(0,2)   )
+  let FAJ2      = await Api()?.then(res=>(res?.data[dd]?.timings?.Fajr)?.slice(3,5)   )
   //Get SunRice Time
-  let SUN1      = await Api().then(res=>(res?.data[dd]?.timings?.Sunrise)?.slice(0,2))
-  let SUN2      = await Api().then(res=>(res?.data[dd]?.timings?.Sunrise)?.slice(3,5))
+  let SUN1      = await Api()?.then(res=>(res?.data[dd]?.timings?.Sunrise)?.slice(0,2))
+  let SUN2      = await Api()?.then(res=>(res?.data[dd]?.timings?.Sunrise)?.slice(3,5))
   //Get Dohr Time
-  let D1        = await Api().then(res=>(res?.data[dd]?.timings?.Dhuhr)?.slice(0,2)  )
-  let D2        = await Api().then(res=>(res?.data[dd]?.timings?.Dhuhr)?.slice(3,5)  )
+  let D1        = await Api()?.then(res=>(res?.data[dd]?.timings?.Dhuhr)?.slice(0,2)  )
+  let D2        = await Api()?.then(res=>(res?.data[dd]?.timings?.Dhuhr)?.slice(3,5)  )
   //Get Asr Time
-  let AS1       = await Api().then(res=>(res?.data[dd]?.timings?.Asr)?.slice(0,2)    )
-  let AS2       = await Api().then(res=>(res?.data[dd]?.timings?.Asr)?.slice(3,5)    )
+  let AS1       = await Api()?.then(res=>(res?.data[dd]?.timings?.Asr)?.slice(0,2)    )
+  let AS2       = await Api()?.then(res=>(res?.data[dd]?.timings?.Asr)?.slice(3,5)    )
   //Get Maghrib Time
-  let M1        = await Api().then(res=>(res?.data[dd]?.timings?.Maghrib)?.slice(0,2))
-  let M2        = await Api().then(res=>(res?.data[dd]?.timings?.Maghrib)?.slice(3,5))
+  let M1        = await Api()?.then(res=>(res?.data[dd]?.timings?.Maghrib)?.slice(0,2))
+  let M2        = await Api()?.then(res=>(res?.data[dd]?.timings?.Maghrib)?.slice(3,5))
   //Get Isha Time
-  let ISH1      = await Api().then(res=>(res?.data[dd]?.timings?.Isha)?.slice(0,2)   )
-  let ISH2      = await Api().then(res=>(res?.data[dd]?.timings?.Isha)?.slice(3,5)   )
+  let ISH1      = await Api()?.then(res=>(res?.data[dd]?.timings?.Isha)?.slice(0,2)   )
+  let ISH2      = await Api()?.then(res=>(res?.data[dd]?.timings?.Isha)?.slice(3,5)   )
   //Set Date Time Values 
-  let getDay    = await Api().then(res=>res.data[dd].date?.hijri?.weekday.ar       )
-  let getDayEn  = await Api().then(res=>res.data[dd].date?.hijri?.weekday.en       )
-  let getDate   = await Api().then(res=>res.data[dd].date?.hijri?.day              )
-  let getMonths = await Api().then(res=>res.data[dd].date?.hijri?.month.ar         )
-  let getYers   = await Api().then(res=>res.data[dd].date?.hijri?.year             )
+  let getDay    = await Api()?.then(res=>res.data[dd].date?.hijri?.weekday.ar       )
+  let getDayEn  = await Api()?.then(res=>res.data[dd].date?.hijri?.weekday.en       )
+  let getDate   = await Api()?.then(res=>res.data[dd].date?.hijri?.day              )
+  let getMonths = await Api()?.then(res=>res.data[dd].date?.hijri?.month.ar         )
+  let getYers   = await Api()?.then(res=>res.data[dd].date?.hijri?.year             )
 
   // Set Times of the Prayers
   let moaqeet = {
