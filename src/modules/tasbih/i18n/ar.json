@@ -1,0 +1,23 @@
+{
+  "tasbih": {
+    "actions": {
+      "groupLabel": "أزرار العدّاد",
+      "newDhikr": "الذكر",
+      "reset": "تصفير العداد",
+      "restore": "استرجاع",
+      "save": "حفظ"
+    },
+    "counter": { "ariaLabel": "عدّاد الذكر، اضغط للزيادة" },
+    "label": "{name} = {count}",
+    "messages": { "noSaved": "لا يوجد عدد محفوظ" },
+    "phrases": { "title": "عبارات الذكر" },
+    "resetDialog": {
+      "cancel": "خروج",
+      "close": "إغلاق",
+      "confirm": "نعم",
+      "description": "سيُصفَّر العدّاد وتُمسَح كل الأعداد المحفوظة.",
+      "title": "هل أنت متأكد من تصفير العداد؟"
+    },
+    "title": "عدّاد الذكر"
+  }
+}

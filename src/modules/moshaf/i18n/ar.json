@@ -1,0 +1,97 @@
+{
+  "moshaf": {
+    "index": {
+      "close": "إغلاق الفهرس",
+      "goToJuz": "الانتقال إلى {juz}",
+      "goToSura": "الانتقال إلى سورة {sura}",
+      "juz": "الأجزاء",
+      "open": "فتح الفهرس",
+      "pageNav": "التنقل بين الصفحات",
+      "suras": "السور",
+      "title": "الفهرس"
+    },
+    "reader": {
+      "imageAlt": "صفحة {page} من المصحف",
+      "imageFailed": "تعذّر تحميل صورة الصفحة {page} — تحقّق من الاتصال ثم أعد المحاولة",
+      "juzOnPage": "الجزء {juz}",
+      "loadingPage": "جارٍ تحميل الصفحة…",
+      "pageOf": "صفحة {page} من {total}",
+      "suraOnPage": "سورة {sura}"
+    },
+    "recitation": {
+      "audioFailed": "تعذّر تشغيل التلاوة — تحقّق من الاتصال ثم أعد المحاولة",
+      "currentAyah": "سورة {sura} — الآية {ayah}",
+      "loadingAudio": "جارٍ تحميل التلاوة…",
+      "loadingIndex": "جارٍ تجهيز فهرس الآيات للمزامنة…",
+      "mute": "كتم الصوت",
+      "notPlaying": "اختر قارئًا ثم اضغط تشغيل",
+      "pause": "إيقاف التلاوة مؤقتًا",
+      "play": "تشغيل التلاوة",
+      "reciterLabel": "القارئ",
+      "repeatLabel": "تكرار الآية",
+      "repeatTimes": "مرة",
+      "retriesLeft": "محاولات متبقية: {count}",
+      "title": "التلاوة",
+      "unmute": "إلغاء الكتم",
+      "volumeLabel": "مستوى الصوت"
+    },
+    "search": {
+      "button": "بحث",
+      "close": "إغلاق البحث",
+      "indexFailed": "تعذّر تحميل فهرس الآيات — أعد المحاولة لاحقًا",
+      "indexLoading": "جارٍ تحميل فهرس الآيات…",
+      "loading": "جارٍ البحث…",
+      "minLength": "اكتب 3 أحرف على الأقل للبحث",
+      "noResults": "لا نتائج مطابقة لـ «{query}»",
+      "placeholder": "ابحث عن كلمة… (3 أحرف على الأقل)",
+      "resultLabel": "سورة {sura} — الآية {ayah} — صفحة {page}",
+      "resultsCount": "{total} نتيجة",
+      "shownNote": "تُعرض أول {shown} نتيجة",
+      "title": "البحث في القرآن"
+    },
+    "states": {
+      "assetsMissing": "لم نعثر على صور صفحات المصحف على الخادم. تُنسخ هذه الصور وقت البناء من مجلد Moshaf في الريبو — تأكد من وجوده ثم أعد البناء والنشر.",
+      "assetsMissingTitle": "صور المصحف غير موجودة بعد",
+      "probing": "جارٍ تحميل المصحف…",
+      "retry": "إعادة المحاولة"
+    },
+    "subtitle": "اقرأ واستمع — 604 صفحات",
+    "sura": {
+      "ayahs": "{count} آية",
+      "letters": "{count} حرف",
+      "type": "{type}",
+      "words": "{count} كلمة"
+    },
+    "tafsir": {
+      "ayahLabel": "تفسير الآية {ayah} من سورة {sura}",
+      "close": "إخفاء التفسير",
+      "empty": "شغّل التلاوة أو اختر آية لعرض تفسيرها هنا",
+      "failed": "تعذّر تحميل التفسير — أعد المحاولة لاحقًا",
+      "loading": "جارٍ تحميل التفسير…",
+      "open": "عرض التفسير",
+      "title": "التفسير"
+    },
+    "title": "المصحف",
+    "toolbar": {
+      "exitFullscreen": "الخروج من ملء الشاشة",
+      "fullscreen": "ملء الشاشة",
+      "jumpGo": "اذهب",
+      "jumpInvalidEmpty": "اكتب رقم الصفحة أولًا",
+      "jumpInvalidNotANumber": "اكتب رقمًا صحيحًا فقط",
+      "jumpInvalidOutOfRange": "رقم الصفحة بين 1 و 604",
+      "jumpLabel": "اذهب إلى صفحة",
+      "jumpPlaceholder": "رقم الصفحة",
+      "juzLabel": "الجزء",
+      "juzPlaceholder": "اختر الجزء",
+      "next": "التالي",
+      "nextPage": "الصفحة التالية",
+      "prev": "السابق",
+      "prevPage": "الصفحة السابقة",
+      "searchOpen": "بحث",
+      "soundOff": "صوت تقليب الصفحة: مكتوم",
+      "soundOn": "صوت تقليب الصفحة: يعمل",
+      "suraLabel": "السورة",
+      "suraPlaceholder": "اختر السورة"
+    }
+  }
+}

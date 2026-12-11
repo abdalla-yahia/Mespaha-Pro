@@ -1,0 +1,32 @@
+{
+  "azanClose": "Close the adhan alert",
+  "azanLines": "Allahu Akbar, Allahu Akbar|I bear witness that there is no god but Allah|I bear witness that Muhammad is the Messenger of Allah|Come to prayer|Come to success",
+  "azanTitle": "It is now prayer time",
+  "city": "Cairo",
+  "error": "Could not load prayer times. Check your connection and try again.",
+  "hijriGreetingEvening": "Evening — have a blessed day",
+  "hijriGreetingMorning": "Morning — have a blessed day",
+  "hijriTitle": "Hijri date",
+  "hijriUnavailable": "Hijri date is unavailable right now",
+  "loading": "Loading prayer times…",
+  "nextBadge": "Next",
+  "nextPrayer": "Next prayer",
+  "noNextPrayer": "No upcoming prayer right now",
+  "prayers": {
+    "asr": "Asr",
+    "dhuhr": "Dhuhr",
+    "fajr": "Fajr",
+    "isha": "Isha",
+    "maghrib": "Maghrib",
+    "sunrise": "Sunrise"
+  },
+  "remaining": "Remaining",
+  "retry": "Try again",
+  "sunrise": "Sunrise",
+  "title": "Prayer Times",
+  "titleToday": "Today's prayer times — Cairo",
+  "tomorrow": "tomorrow",
+  "untilAzan": "Until the adhan of",
+  "updated": "Updated",
+  "warningSoon": "Less than 10 minutes until the next prayer"
+}

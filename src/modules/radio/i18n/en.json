@@ -1,0 +1,31 @@
+{
+  "radio": {
+    "actions": {
+      "favorite": "Add to favourites",
+      "mute": "Mute",
+      "pause": "Pause",
+      "play": "Play",
+      "retry": "Retry",
+      "unfavorite": "Remove from favourites",
+      "unmute": "Unmute",
+      "volume": "Volume"
+    },
+    "favorites": { "title": "Favourites" },
+    "messages": {
+      "listFailed": "Couldn't load the station list — showing a saved list, try again later",
+      "noResults": "No station with that name — try another word",
+      "playFailed": "Couldn't play this station — try another one",
+      "selectPrompt": "Choose a station to listen"
+    },
+    "search": { "label": "Search stations", "placeholder": "Station name…" },
+    "status": {
+      "idle": "No station selected",
+      "loadingList": "Loading the station list…",
+      "loadingStation": "Connecting to the station…",
+      "paused": "Paused",
+      "playing": "Now broadcasting"
+    },
+    "subtitle": "Quran radio stations — Cairo first",
+    "title": "Radio Stations"
+  }
+}

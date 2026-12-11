@@ -1,0 +1,23 @@
+{
+  "tasbih": {
+    "actions": {
+      "groupLabel": "Counter actions",
+      "newDhikr": "Dhikr",
+      "reset": "Reset counter",
+      "restore": "Restore",
+      "save": "Save"
+    },
+    "counter": { "ariaLabel": "Dhikr counter, press to increment" },
+    "label": "{name}: {count}",
+    "messages": { "noSaved": "No saved count" },
+    "phrases": { "title": "Dhikr phrases" },
+    "resetDialog": {
+      "cancel": "Cancel",
+      "close": "Close",
+      "confirm": "Yes",
+      "description": "The counter will be reset to zero and all saved counts will be cleared.",
+      "title": "Are you sure you want to reset the counter?"
+    },
+    "title": "Dhikr counter"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "shell": {
+    "appName": "Mespaha",
+    "footer": {
+      "copyright": "Mespaha © {year}",
+      "rights": "All rights reserved • Privacy policy • Contact us",
+      "socialLabel": "Follow us",
+      "tagline": "For those who remember Allah much"
+    },
+    "nav": { "films": "Films", "home": "Home", "label": "Main navigation", "moshaf": "Mushaf" },
+    "notFound": {
+      "backHome": "Back to home",
+      "body": "The link you opened does not exist — try going back home or using the search above.",
+      "title": "Page not found"
+    },
+    "offline": {
+      "backHome": "Back to home",
+      "body": "It looks like you are offline — check your connection and try again.",
+      "retry": "Retry",
+      "title": "You are offline"
+    },
+    "offlineBanner": "You are offline — some features may not work",
+    "search": { "label": "Google search" },
+    "serverError": {
+      "backHome": "Back to home",
+      "body": "Something unexpected went wrong — try again, or go back home if it keeps happening.",
+      "retry": "Retry",
+      "title": "Something went wrong"
+    },
+    "skip": "Skip to main content",
+    "theme": { "toDark": "Switch to dark mode", "toLight": "Switch to light mode" }
+  }
+}

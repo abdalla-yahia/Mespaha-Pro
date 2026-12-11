@@ -1,0 +1,40 @@
+/*
+ * نبض دائرة الذكر (Fix2): حلقة ذهبية تتمدد حول الدائرة وتتلاشى بلطف
+ * مع كل ضغطة. الحلقة عنصر `span` مطلق الموضع داخل الزر (لا يغيّر
+ * مقاس الدائرة ولا يحرّك الرقم)، تُزرع عند كل نقرة
+ * وتُزال عند انتهاء الحركة (`onAnimationEnd`) فيعيد كل ضغطة
+ * الحلقة من جديد. `pointer-events: none` فلا تعترض النقر، و
+ * `aria-hidden` فلا تظهر لقارئ الشاشة.
+ * الحركة خفيفة قصدًا: تمدد ~16% فقط خلال 0.7s بتخفيف ease-out
+ * وشفافية تتلاشى من 0.6 إلى 0 — بلا وميض وبلا اهتزاز.
+ * احترام `prefers-reduced-motion`: الحلقة لا تُعرض أصلًا عند
+ * تفعيله (بلا حركة تمامًا)، إضافة إلى القاعدة العامة في
+ * tokens.css التي تُصفّر كل الحركات.
+ */
+.tasbih-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--color-gold);
+  pointer-events: none;
+  animation: tasbih-ripple 0.7s ease-out forwards;
+}
+
+@keyframes tasbih-ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  to {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tasbih-ripple {
+    animation: none;
+    display: none;
+  }
+}

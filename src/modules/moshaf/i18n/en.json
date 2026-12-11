@@ -1,0 +1,97 @@
+{
+  "moshaf": {
+    "index": {
+      "close": "Close index",
+      "goToJuz": "Go to {juz}",
+      "goToSura": "Go to Surah {sura}",
+      "juz": "Juz'",
+      "open": "Open index",
+      "pageNav": "Page navigation",
+      "suras": "Surahs",
+      "title": "Index"
+    },
+    "reader": {
+      "imageAlt": "Mushaf page {page}",
+      "imageFailed": "Could not load page {page} — check your connection and try again",
+      "juzOnPage": "Juz {juz}",
+      "loadingPage": "Loading page…",
+      "pageOf": "Page {page} of {total}",
+      "suraOnPage": "Surah {sura}"
+    },
+    "recitation": {
+      "audioFailed": "Could not play the recitation — check your connection and try again",
+      "currentAyah": "Surah {sura} — Ayah {ayah}",
+      "loadingAudio": "Loading recitation…",
+      "loadingIndex": "Preparing the ayah index for sync…",
+      "mute": "Mute",
+      "notPlaying": "Choose a reciter, then press play",
+      "pause": "Pause recitation",
+      "play": "Play recitation",
+      "reciterLabel": "Reciter",
+      "repeatLabel": "Repeat ayah",
+      "repeatTimes": "time(s)",
+      "retriesLeft": "Retries left: {count}",
+      "title": "Recitation",
+      "unmute": "Unmute",
+      "volumeLabel": "Volume"
+    },
+    "search": {
+      "button": "Search",
+      "close": "Close search",
+      "indexFailed": "Could not load the ayah index — try again later",
+      "indexLoading": "Loading the ayah index…",
+      "loading": "Searching…",
+      "minLength": "Type at least 3 letters to search",
+      "noResults": "No results for “{query}”",
+      "placeholder": "Search for a word… (at least 3 letters)",
+      "resultLabel": "Surah {sura} — Ayah {ayah} — Page {page}",
+      "resultsCount": "{total} results",
+      "shownNote": "Showing the first {shown} results",
+      "title": "Search the Quran"
+    },
+    "states": {
+      "assetsMissing": "The Mushaf page images were not found on the server. They are copied at build time from the Moshaf folder in the repo — make sure it exists, then rebuild and redeploy.",
+      "assetsMissingTitle": "Mushaf pages are not available yet",
+      "probing": "Loading the Mushaf…",
+      "retry": "Retry"
+    },
+    "subtitle": "Read and listen — 604 pages",
+    "sura": {
+      "ayahs": "{count} ayahs",
+      "letters": "{count} letters",
+      "type": "{type}",
+      "words": "{count} words"
+    },
+    "tafsir": {
+      "ayahLabel": "Tafsir of ayah {ayah} of surah {sura}",
+      "close": "Hide tafsir",
+      "empty": "Play the recitation or pick an ayah to see its tafsir here",
+      "failed": "Could not load tafsir — try again later",
+      "loading": "Loading tafsir…",
+      "open": "Show tafsir",
+      "title": "Tafsir"
+    },
+    "title": "Mushaf",
+    "toolbar": {
+      "exitFullscreen": "Exit fullscreen",
+      "fullscreen": "Fullscreen",
+      "jumpGo": "Go",
+      "jumpInvalidEmpty": "Enter a page number first",
+      "jumpInvalidNotANumber": "Enter a whole number only",
+      "jumpInvalidOutOfRange": "Page number is between 1 and 604",
+      "jumpLabel": "Go to page",
+      "jumpPlaceholder": "Page number",
+      "juzLabel": "Juz",
+      "juzPlaceholder": "Choose a juz",
+      "next": "Next",
+      "nextPage": "Next page",
+      "prev": "Previous",
+      "prevPage": "Previous page",
+      "searchOpen": "Search",
+      "soundOff": "Page-flip sound: off",
+      "soundOn": "Page-flip sound: on",
+      "suraLabel": "Surah",
+      "suraPlaceholder": "Choose a surah"
+    }
+  }
+}

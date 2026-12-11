@@ -1,0 +1,34 @@
+{
+  "sites": {
+    "addSite": "Add site",
+    "builtIn": "Quick sites",
+    "delete": { "confirm": "Delete", "message": "Delete the site {name}?", "title": "Delete site" },
+    "drawer": { "close": "Close sites drawer", "open": "Open sites drawer" },
+    "form": {
+      "cancel": "Cancel",
+      "close": "Close",
+      "errors": {
+        "invalidUrl": "Enter a valid URL, e.g. example.com",
+        "required": "This field is required",
+        "tooLong": "The name is too long (100 characters max)"
+      },
+      "nameLabel": "Site name",
+      "namePlaceholder": "Enter the site name",
+      "submit": "Add",
+      "title": "Add a new site",
+      "urlLabel": "Site URL",
+      "urlPlaceholder": "Enter the site URL"
+    },
+    "messages": {
+      "added": "Site added successfully",
+      "duplicate": "This site is already added",
+      "full": "You reached the maximum number of added sites",
+      "noSites": "No sites added yet — add your first site",
+      "removed": "Site removed"
+    },
+    "openSite": "Open {name}",
+    "remove": "Remove site",
+    "title": "My sites",
+    "userSites": "My added sites"
+  }
+}

@@ -1,328 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-    <head>
-        <meta charset="UTF-8"/>
-        <meta name="keywords" content="المنشاوي, الحصري, عبدالباسط,البنا,القطامي,المعيقلي,قران,مصحف ,صوت mp3">
-        <meta name="description" content="المسبحة بتساعدك على أن تكون من الذاكرين الله كثيرا والذاكرات وفيها المصحف اللى بيساعدك انك تكون من حفظة القرآن لا تنسانا من صالح دعائكم">
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-        <link rel="icon" type="image/x-icon" href="./3.png">
-        
-        <title>المسبحة</title>
-        <!--Google Fonts-->
-    <!--Foont Amiri For Quran-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;800&family=Amaranth:ital,wght@1,400;1,700&family=Amiri+Quran&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-    <!--Font Awesome-->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <link rel="stylesheet" href="css/style.css"/>
-    <link rel="stylesheet" href="css/responsive.css"/>
-    
-    </head>
-    <body class="page-home" style="min-height: 100vh;width: 100%;">
-        
-        <div class="notifaction">صلِّ على محمد
-        </div>
-        <div class="sites">
-            <div class="google sites-child" title="بحث جوجل">
-                <a href="http://google.com" target="_blank" rel="noopener noreferrer">
-                    <img src="https://www.freepnglogos.com/uploads/google-logo-png/google-logo-png-google-sva-scholarship-20.png" alt="google" srcset="">
-                </a>
-                
-                    <!-- <input class="gcse-search" type="search" name="google-search" id="" placeholder="Search Google or type a URL"> -->
-                <div class="gcse-search" id="google-search"></div>
-            </div>
-            <div class="chrome sites-child" title="فتح نافذه جديده">
-                <a href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://winaero.com/blog/wp-content/uploads/2018/07/Google-Chrome-icon-big-256.png" alt="chrome" srcset="">
-                </a>
-            </div>
-            <div class="youtube sites-child" title="يوتيوب">
-                <a href="http://youtube.com" target="_blank" rel="noopener noreferrer">
-                    <img src="https://static.vecteezy.com/system/resources/previews/023/986/704/non_2x/youtube-logo-youtube-logo-transparent-youtube-icon-transparent-free-free-png.png" alt="youtube" srcset="">
-                </a>
-            </div>
-            <div class="facebook sites-child" title="فيس بوك">
-                <a href="http://facebook.com" target="_blank" rel="noopener noreferrer">
-                    <img src="https://static.vecteezy.com/system/resources/previews/018/930/698/original/facebook-logo-facebook-icon-transparent-free-png.png" alt="facebook" srcset="">
-                </a>
-            </div>
-            <div class="x sites-child" title="تويتر">
-                <a href="http://x.com" target="_blank" rel="noopener noreferrer">
-                    <img src="https://logos-world.net/wp-content/uploads/2023/08/X-Logo.png" alt="x" srcset="">
-                </a>
-            </div>
-            <div class="udemy sites-child" title="يوديمي">
-                <a href="https://www.udemy.com/home/my-courses/learning/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Udemy_logo.svg" alt="udemy" srcset="">
-                </a>
-            </div>
-            <div class="github sites-child" title="جيت هب">
-                <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://logos-world.net/wp-content/uploads/2020/11/GitHub-Logo.png" alt="github" srcset="">
-                </a>
-            </div>
-            <div class="plus-new-link" title="إضافة موقع" role="button" tabindex="0" aria-label="إضافة موقع جديد">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            </div>
-            <div class="new_site_form_container" style="display: none;">
-                <div class="new_link_form">
-                    <label for="Site_name">اسم  الموقع</label>
-                    <input type="text" id="Site_name" placeholder="أدخل اسم الموقع">
-                    <label for="Site_link">لينك  الموقع</label>
-                    <input type="text" id="Site_link" placeholder="أدخل لينك الموقع">
-                    <div class="done_add_site">إضافة</div>
-                </div>
-            </div>
-        </div>
-        <div class="cover"></div>
-        <div class="parent-hadeth">
-            <!-- <div class="clock"><span class="minutes">09</span>:<span class="seconds">60</span></div> -->
-            
-            <div class="child-hadeth">
-                <span class="num" style="color: rgb(3, 164, 35);"></span>
-                <span class="hadith" > </span>
-            <span class="rawy" style="color: red;"></span>
-            </div>
-        </div>
-        
-        <div class="container">
-               
-                
-                <aside>
-                    <div data-tas ='#81d4fa ' class="tasbeh" role="button" tabindex="0">سُبْحَانَ اللهُ
-                    
-                    </div>
-                    <div data-tas ='#29b6f6 ' class="tasbeh" role="button" tabindex="0">الْحَمدُ للهِ
-                    
-                    </div>
-                    <div data-tas ='#e1bee7 ' class="tasbeh" role="button" tabindex="0"> لا إلهَ إلّا اللهُ
-                    </div>
-                    <div data-tas ='#b2dfdb' class="tasbeh" role="button" tabindex="0"> اللهُ أكبَرْ
-                    </div>
-                    <div data-tas ='#ffccbc' class="tasbeh" role="button" tabindex="0">لا حولَ ولا قوةَ إلّا باللهِ
-                    </div>
-                    <div data-tas ='#bcaaa4' class="tasbeh" role="button" tabindex="0">أستغفِرُ اللهَ
-                    </div>
-                    <div data-tas ='#bcaaa4' class="tasbeh" role="button" tabindex="0">ِ ّاَلصلاةُ على النبي
-                    </div>
-                    <div data-tas ='#bcaaa4' class="tasbeh" role="button" tabindex="0"> لا إلهَ إلا اللهُ وَحّدَهُ لا شريكَ لَهُ  
-                    </div>
-                    <div data-tas ='#bcaaa4' class="tasbeh" role="button" tabindex="0"> ْلا إلهَ إلا أنتَ سُبحانكَ إني كُنتُ مِنَ الظالمين      
-                    </div>
-                </aside>
-                <section>
-                    <div class="moshaf" >
-                        <div class="icons" style="display: flex;gap: 25px;">
-                            <a href="./Films/index.html" title="قصص القرآن">
-                                <img src="https://www.hikayatatfal.com/wp-content/uploads/2022/06/%D9%82%D8%B5%D8%B5-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-1.png" title="قصص القرآن" alt="Qassas" width="200" height="100">
-                            </a>
-                            <a href="./Moshaf/index.html">
-                                <img src="./33.png" alt="moshaf" title="المصحف المسموع" width="200" height="100">
-                            </a>
-                        </div>
-                        <div class="weather">
-                            <span class="w-span-ar">درجة الحرارة</span>
-                            <span class="w-span one"></span>
-                            <!-- <div>
-                                <span class="w-span-ar">سرعة الرياح </span>
-                                <span class="w-span two">1</span>
-                            </div> -->
-                        </div>
-                    </div>
-                    <p class="co">الذكر = <span class="sp">0</span></p>
-                    <div class="counter" role="button" tabindex="0" aria-label="عداد الذكر، اضغط للزيادة" >
-                        0
-                    </div>
-                    <div class="buttons">
-                        <button class="btn" type="button">حفظ</button>
-                        <button class="btn"  type="button">استرجاع</button>
-                        <button class="btn"  type="button">الذكر</button>
-                        <button class="btn"  type="button" >تصفير العداد 
-                            <div class="reset-span disappear">هل أنت متأكد من تصفير العداد ؟ 
-                                <span class="ss">
-
-                                    <span class="yes-span">نعم</span>
-                                    <span class="no-span">خروج</span>
-                                </span>
-                            </div>
-                        </button>
-                    </div>
-                    <div class="videos_ifram">
-                        <audio src=""  controls ></audio>
-                    <button class="btn menshawy">تلاوات نادرة للمنشاوي</button>
-                    <button class="btn abdelbaset">تلاوات نادرة عبدالباسط</button>
-                    <button class="btn altablawy">تلاوات نادرة الطبلاوي</button>
-                    </div>
-                </section>
-                <div class="times" >
-                    <div class="spans">
-                        <span class="" style="--i:0"></span>
-                        <span class="" style="--i:1"></span>
-                        <span class="" style="--i:23"></span>
-                        <span class="" style="--i:2"></span>
-                        <span class="" style="--i:22"></span>
-                        <span class="" style="--i:3"></span>
-                        <span class="" style="--i:4"></span>
-                        <span class="" style="--i:21"></span>
-                        <span class="" style="--i:5"></span>
-                        <span class="" style="--i:20"></span>
-                        <span class="" style="--i:6"></span>
-                        <span class="" style="--i:19"></span>
-                        <span class="" style="--i:7"></span>
-                        <span class="" style="--i:18"></span>
-                        <span class="" style="--i:8"></span>
-                        <span class="" style="--i:17"></span>
-                        <span class="" style="--i:9"></span>
-                        <span class="" style="--i:16"></span>
-                        <span class="" style="--i:10"></span>
-                        <span class="" style="--i:11"></span>
-                        <span class="" style="--i:15"></span>
-                        <span class="" style="--i:12"></span>
-                        <span class="" style="--i:14"></span>
-                        <span class="" style="--i:13"></span>
-                    </div>
-                    <div class="Radio_parent">
-                        <select class="btn-radio" value="">
-                            <option disabled selected value="0">إخترإذاعة لإستماعها....</option>
-                        </select>
-                        <div class="play_pause" role="button" tabindex="0" aria-label="تشغيل أو إيقاف الإذاعة" >
-                            
-                            <span class="play_pause_text">
-                                تشغيل
-                            </span>
-                        </div>
-                        <div class="volume">
-                            <i class="fa-solid fa-volume-xmark"></i>
-                            <span class="volume_span " style="--v:1"></span>
-                            <span class="volume_span " style="--v:2"></span>
-                            <span class="volume_span " style="--v:3"></span>
-                            <span class="volume_span " style="--v:4"></span>
-                            <span class="volume_span " style="--v:5"></span>
-                            <span class="volume_span " style="--v:6"></span>
-                            <span class="volume_span " style="--v:7"></span>
-                            <span class="volume_span " style="--v:8"></span>
-                            <span class="volume_span " style="--v:9"></span>
-                            <span class="volume_span "  style="--v:10"></span>
-                        </div>
-                    </div>
-                    <section class="mwaqeet">
-                        <div class="azan">
-                            
-                            <span class="azan-title" style="--i:0;">الله أكبر  الله أكبر </span>
-                            <span class="azan-title" style="--i:1;">الله أكبر  الله أكبر </span>
-                            <span class="azan-title" style="--i:2;">أشهد أن لا إله إلا الله   </span>
-                            <span class="azan-title" style="--i:3;">أشهد أن لا إله إلا الله   </span>
-                            <span class="azan-title" style="--i:4;">أشهد أن محمداً رسول الله   </span>
-                            <span class="azan-title" style="--i:5;">أشهد أن محمداً رسول الله   </span>
-                            <span class="azan-title" style="--i:6;">   حي على الصلاة    </span>
-                            <span class="azan-title" style="--i:7;">   حي على الصلاة    </span>
-                            <span class="azan-title" style="--i:8;">   حي على الفلاح    </span>
-                            <span class="azan-title" style="--i:9;">   حي على الفلاح    </span>
-                            <span class="azan-title" style="--i:10;">الله أكبر  الله أكبر </span>
-                            <span class="azan-title" style="--i:11;">لا إله إلا الله</span>
-                        </div>
-                        <div>
-                        <div class="prayer-error" style="display:none;color:#b00020;background:#fdecea;border:1px solid #f5c6cb;border-radius:8px;padding:8px 12px;margin-bottom:10px;text-align:center;font-weight:700;">تعذّر تحميل مواقيت الصلاة — تحقّق من الاتصال بالإنترنت ثم أعد تحميل الصفحة</div>
-                        <div class="net-time">الصلاة القادمة
-                            <br/>
-                            <div class="net-pray-name"></div>
-                            <div class="net-pray-time">
-                                <span class="net-time-pray">00</span> :
-                                <span class="net-time-pray">00</span> :
-                                <span class="net-time-pray">00</span>
-                                
-                            </div>
-                        </div>
-                        <div class="mowaqeet-parent" >
-                        <div class="pray">
-                            <span class="bg" ></span>
-                            <div class="pray-name">الفجر</div>
-                            <div class="pray-time">
-                                <span class="pra-time-houres"></span> :
-                                <span class="pra-time-minutes"></span>
-                                <span class="AM">AM</span>
-                            </div>
-                        </div>
-                        <div class="pray">
-                            <span class="bg" ></span>
-                            <div class="pray-name">الشروق</div>
-                            <div class="pray-time">
-                                <span class="pra-time-houres"></span> :
-                                <span class="pra-time-minutes"></span>
-                                <span class="AM">AM</span>
-                            </div>
-                        </div>
-                        <div class="pray">
-                            <span class="bg"></span>
-                            <div class="pray-name">الظهر</div>
-                            <div class="pray-time" dir="ltr">
-                                <span class="pra-time-houres"></span> :
-                                <span class="pra-time-minutes"></span>
-                                <span class="AM">AM</span>
-                            </div>
-                        </div>
-                        <div class="pray">
-                            <span class="bg"></span>
-                            <div class="pray-name">العصر</div>
-                            <div class="pray-time">
-                                <span class="pra-time-houres"></span> :
-                                <span class="pra-time-minutes"></span>
-                                <span class="AM">PM</span>
-                            </div>
-                        </div>
-                        <div class="pray">
-                            <span class="bg"></span>
-                            <div class="pray-name">المغرب</div>
-                            <div class="pray-time">
-                                <span class="pra-time-houres"></span> :
-                                <span class="pra-time-minutes"></span>
-                                <span class="AM">PM</span>
-                            </div>
-                        </div>
-                        <div class="pray">
-                            <span class="bg"></span>
-                            <div class="pray-name">العشاء</div>
-                            <div class="pray-time">
-                                <span class="pra-time-houres"></span> :
-                                <span class="pra-time-minutes"></span>
-                                <span class="AM">PM</span>
-                            </div>
-                        </div>
-                    </div>
-                        <div class="wornning-div" >
-                            <span>إنتبه متبقي على وقت الصلاة أقل من   </span>
-                            <span class="wornning-div-time">15</span>
-                            <span>دقيقة</span>
-                            <!-- <span>إغلاق</span> -->
-                        </div>
-                    </div>
-                </section>
-                    <div style="direction: rtl;">
-
-                        <span class=" times-span times-1"></span>
-                
-                    </div>
-                    <div>
-                        <span class="time-pm" style="color: red;font-weight: 700;"></span>
-                        <span class=" times-span times-4"> </span> :
-                        <span class=" times-span times-5"></span>:
-                        <span class=" times-span times-6" ></span>
-                    </div>
-                </div>
-        </div>
-  
-        
-        <audio class="audio" src="./Audio/نغمة جوال صلي على محمد(MP3_160K).mp3"  controls ></audio>
-        <audio class="audio2" src="./Audio/azan12.mp3"  controls ></audio>
-        <audio class="audio3" src="./Audio/Pop-2.wav"  controls></audio>
-        <audio class="Radio_audio" src="" controls></audio>
-        <!-- <audio class="audio" src="./audio/001/001.mp3" controls autoplay ></audio> -->
-        <script crossorigin="anonymous" src="js/app.js" type="module"></script>
-        <script crossorigin="anonymous" src="./data/MoaqeetApi.js" type="module"></script>
-        <script async src="https://cse.google.com/cse.js?cx=f129e23f8c268438e">
-        </script>
-    </body>
-</html> 
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="المسبحة بتساعدك على أن تكون من الذاكرين الله كثيرًا والذاكرات — مواقيت الصلاة، مسبحة إلكترونية، المصحف، إذاعات القرآن، وأفلام."
+    />
+    <meta name="keywords" content="المسبحة, مواقيت الصلاة, مصحف, قرآن, إذاعة القرآن, تسبيح" />
+    <link rel="icon" type="image/jpeg" href="./images/3.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Amiri:wght@400;700&family=Amiri+Quran&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      سمة أول رسم (منع وميض الفاتح/الداكن): نفس منطق `themeInitScript`
+      في `src/shared/theme/theme.ts`، مضمّن هنا لأنه يجب أن يعمل
+      قبل تحميل أي CSS/JS. لا تغيّر أحدهما دون الآخر.
+    -->
+    <script>
+      (function () {
+        try {
+          var k = 'mespaha-theme';
+          var m = localStorage.getItem(k) || 'light';
+          var d =
+            m === 'dark' ||
+            (m === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <title>المسبحة</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

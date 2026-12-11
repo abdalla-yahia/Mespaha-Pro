@@ -1,0 +1,35 @@
+{
+  "audio": {
+    "actions": {
+      "next": "Another recitation",
+      "pause": "Pause",
+      "play": "Play",
+      "retry": "Retry",
+      "volume": "Volume"
+    },
+    "menshawyCity": {
+      "Egypt": "Rare recitations by El-Menshawy from Egypt",
+      "Kuwait": "Rare recitations by El-Menshawy from Kuwait",
+      "Libia": "Rare recitations by El-Menshawy from Libya",
+      "Syria": "Rare recitations by El-Menshawy from Syria",
+      "Variable": "Assorted rare recitations by El-Menshawy"
+    },
+    "messages": {
+      "loadFailed": "Couldn't load the recitation — check your connection and try again",
+      "retriesLeft": "Retries left: {count}"
+    },
+    "reciters": {
+      "abdelbaset": "Rare recitations by Abdelbaset",
+      "menshawy": "Rare recitations by El-Menshawy",
+      "tablawy": "Rare recitations by El-Tablawy"
+    },
+    "status": {
+      "idle": "Choose a reciter to start listening",
+      "loading": "Loading the recitation…",
+      "paused": "Paused",
+      "playing": "Now playing"
+    },
+    "subtitle": "Rare recitations from the archive.org archive — picked at random from verified lists",
+    "title": "Rare Recitations"
+  }
+}

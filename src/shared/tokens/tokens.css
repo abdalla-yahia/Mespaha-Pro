@@ -1,0 +1,377 @@
+/**
+ * توكنز مسبحة — الصدور الوحيد للقيم البصرية (CSS variables).
+ *
+ * - الفاتح في `:root`، الداكن في `[data-theme="dark"]` (مجموعة كاملة مصمَّمة).
+ * - التبديل يتم عبر سمة `data-theme` على `<html>` (انظر `src/shared/theme/`).
+ * - Tailwind v4 (CSS-first): تُصدَّر التوكنز عبر `@theme inline` فتتحول
+ *   إلى أدوات دلالية: `bg-surface`، `text-muted`، `border-strong`،
+ *   `rounded-card`، `shadow-md`، `font-quran`… ولا hex خام في أي مكوّن.
+ * - المدد والتسريعات تُستخدم بصيغة `duration-(--duration-base)` و
+ *   `ease-(--ease-standard)`؛ والطبقات عبر `@utility z-*` أدناه.
+ * - ملاحظة: هذا الملف لا يستورد Tailwind بنفسه؛ `src/index.css`
+ *   يستورد `tailwindcss` أولًا ثم هذا الملف.
+ */
+
+/** الوضع الداكن يُفعَّل بسمة `data-theme="dark"` لا بوسائط النظام وحدها. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+
+  /* --- الألوان: الفاتح (مطابق لـ color.ts: lightColors) --- */
+  --color-bg: #f7f3e8;
+  --color-bg-subtle: #efe9d8;
+  --color-surface: #fffdf7;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #efead9;
+  --color-overlay: rgba(16, 27, 21, 0.6);
+  --color-text: #1c2420;
+  --color-text-soft: #3d4741;
+  --color-text-muted: #4e5a52;
+  --color-border: #d8cdb2;
+  --color-border-strong: #b9a87e;
+  --color-primary: #0b5d3f;
+  --color-primary-hover: #0a4d33;
+  --color-primary-deep: #083d29;
+  --color-primary-ink: #0e3b2e;
+  --color-primary-soft: #e3efe7;
+  --color-primary-on: #ffffff;
+  --color-gold: #c9a35a;
+  --color-gold-deep: #7c5e10;
+  --color-gold-soft: #f3e9cf;
+  --color-gold-light: #f0d9a0;
+  --color-gold-on: #1c2420;
+  --color-danger: #a3131b;
+  --color-danger-hover: #8a1017;
+  --color-danger-soft: #f7e3e2;
+  --color-danger-ink: #7a0e14;
+  --color-danger-on: #ffffff;
+  --color-rose: #a3134b;
+  --color-rose-soft: #f7e3ec;
+  --color-rose-ink: #7a0e38;
+  --color-info: #0b5cad;
+  --color-info-soft: #e2edf8;
+  --color-info-ink: #0a4a8a;
+  --color-success: #0f7a3d;
+  --color-success-soft: #e2f2e7;
+  --color-success-ink: #0b5c2e;
+  --color-focus: #0b5d3f;
+  --color-selection-bg: #0b5d3f;
+  --color-selection-text: #ffffff;
+
+  /* --- الخطوط (مطابقة لـ typography.ts) --- */
+  --font-ui: 'Almarai', 'Segoe UI', Tahoma, sans-serif;
+  --font-display: 'Amiri', serif;
+  --font-quran: 'Amiri Quran', 'Amiri', serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* --- أنصاف الأقطار (مطابقة لـ radius.ts) --- */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-button: 10px;
+  --radius-lg: 12px;
+  --radius-card: 14px;
+  --radius-sheet: 16px;
+  --radius-pill: 999px;
+
+  /* --- الظلال (مطابقة لـ shadow.ts) --- */
+  --shadow-xs: 0 1px 2px rgba(28, 36, 32, 0.08);
+  --shadow-sm:
+    0 1px 1px rgba(28, 36, 32, 0.05), 0 2px 3px rgba(28, 36, 32, 0.04),
+    0 6px 12px rgba(28, 36, 32, 0.05);
+  --shadow-md: 0 2px 6px rgba(28, 36, 32, 0.12), 0 8px 24px rgba(28, 36, 32, 0.08);
+  --shadow-lg: 0 8px 16px rgba(28, 36, 32, 0.14), 0 24px 48px rgba(28, 36, 32, 0.12);
+  --shadow-cap-lift:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 0 rgba(28, 36, 32, 0.14),
+    0 2px 3px rgba(28, 36, 32, 0.08);
+  --shadow-cap-press: inset 0 1px 2px rgba(28, 36, 32, 0.14);
+  --shadow-track-recess:
+    inset 0 1px 3px rgba(28, 36, 32, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+  --shadow-led: 0 0 0 1px rgba(28, 36, 32, 0.12), 0 0 4px rgba(201, 163, 90, 0.6);
+
+  /* --- الحركة (مطابقة لـ motion.ts) --- */
+  --duration-instant: 0ms;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --duration-page: 500ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-entrance: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* --- التكديس (مطابق لـ z-index.ts) --- */
+  --z-hide: -1;
+  --z-base: 0;
+  --z-docked: 10;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-banner: 1200;
+  --z-overlay: 1300;
+  --z-modal: 1400;
+  --z-popover: 1500;
+  --z-toast: 1600;
+  --z-tooltip: 1700;
+}
+
+/** الداكن — مجموعة توكنز كاملة مصمَّمة (مطابقة لـ color.ts: darkColors). */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0f1b15;
+  --color-bg-subtle: #132219;
+  --color-surface: #16241d;
+  --color-surface-raised: #1e2f27;
+  --color-surface-sunken: #0b150f;
+  --color-overlay: rgba(5, 10, 7, 0.7);
+  --color-text: #f1eee3;
+  --color-text-soft: #d5d2c4;
+  --color-text-muted: #a8b2a6;
+  --color-border: #2c3f34;
+  --color-border-strong: #55705f;
+  --color-primary: #1e7a52;
+  --color-primary-hover: #16603f;
+  --color-primary-deep: #0e3b2e;
+  --color-primary-ink: #7ed0a8;
+  --color-primary-soft: #173626;
+  --color-primary-on: #ffffff;
+  --color-gold: #d4af6a;
+  --color-gold-deep: #e3c98f;
+  --color-gold-soft: #2a2413;
+  --color-gold-light: #e8d5a4;
+  --color-gold-on: #1c2420;
+  --color-danger: #a52a2a;
+  --color-danger-hover: #8e2222;
+  --color-danger-soft: #3a1a1c;
+  --color-danger-ink: #f08080;
+  --color-danger-on: #ffffff;
+  --color-rose: #f08bb8;
+  --color-rose-soft: #3a1e2c;
+  --color-rose-ink: #f5a8c8;
+  --color-info: #7fb8f0;
+  --color-info-soft: #16283a;
+  --color-info-ink: #a8ccf5;
+  --color-success: #5ec98a;
+  --color-success-soft: #142e1f;
+  --color-success-ink: #8adfa9;
+  --color-focus: #7ed0a8;
+  --color-selection-bg: #1e7a52;
+  --color-selection-text: #ffffff;
+
+  /* ظلال أقوى قليلًا لأن الظل الداكن يبهت فوق خلفية داكنة. */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm:
+    0 1px 1px rgba(0, 0, 0, 0.25), 0 2px 3px rgba(0, 0, 0, 0.2), 0 6px 12px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.4), 0 24px 48px rgba(0, 0, 0, 0.35);
+  --shadow-cap-lift:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 0 rgba(0, 0, 0, 0.4),
+    0 2px 3px rgba(0, 0, 0, 0.3);
+  --shadow-cap-press: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-track-recess:
+    inset 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-led: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 0 6px rgba(212, 175, 106, 0.7);
+}
+
+/**
+ * `@theme inline` يربط أدوات Tailwind بمتغيرات `:root` وقت التشغيل،
+ * فيتبدّل المظهر كاملًا بتبديل `data-theme` دون إعادة بناء.
+ */
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-bg-subtle: var(--color-bg-subtle);
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-surface-sunken: var(--color-surface-sunken);
+  --color-overlay: var(--color-overlay);
+  --color-text: var(--color-text);
+  --color-text-soft: var(--color-text-soft);
+  --color-text-muted: var(--color-text-muted);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-deep: var(--color-primary-deep);
+  --color-primary-ink: var(--color-primary-ink);
+  --color-primary-soft: var(--color-primary-soft);
+  --color-primary-on: var(--color-primary-on);
+  --color-gold: var(--color-gold);
+  --color-gold-deep: var(--color-gold-deep);
+  --color-gold-soft: var(--color-gold-soft);
+  --color-gold-light: var(--color-gold-light);
+  --color-gold-on: var(--color-gold-on);
+  --color-danger: var(--color-danger);
+  --color-danger-hover: var(--color-danger-hover);
+  --color-danger-soft: var(--color-danger-soft);
+  --color-danger-ink: var(--color-danger-ink);
+  --color-danger-on: var(--color-danger-on);
+  --color-rose: var(--color-rose);
+  --color-rose-soft: var(--color-rose-soft);
+  --color-rose-ink: var(--color-rose-ink);
+  --color-info: var(--color-info);
+  --color-info-soft: var(--color-info-soft);
+  --color-info-ink: var(--color-info-ink);
+  --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
+  --color-success-ink: var(--color-success-ink);
+  --color-focus: var(--color-focus);
+  --color-selection-bg: var(--color-selection-bg);
+  --color-selection-text: var(--color-selection-text);
+
+  --font-ui: var(--font-ui);
+  --font-display: var(--font-display);
+  --font-quran: var(--font-quran);
+  --font-mono: var(--font-mono);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-button: var(--radius-button);
+  --radius-lg: var(--radius-lg);
+  --radius-card: var(--radius-card);
+  --radius-sheet: var(--radius-sheet);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-cap-lift: var(--shadow-cap-lift);
+  --shadow-cap-press: var(--shadow-cap-press);
+  --shadow-track-recess: var(--shadow-track-recess);
+  --shadow-led: var(--shadow-led);
+
+  /* مقاس الخط (typography.ts) وارتفاعات السطر العربية. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-display: 4rem;
+  --leading-tight: 1.25;
+  --leading-snug: 1.4;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+  --leading-loose: 1.9;
+}
+
+/** أدوات التكديس المسمّاة (`z-dropdown` … `z-tooltip`). */
+@utility z-hide {
+  z-index: var(--z-hide);
+}
+@utility z-docked {
+  z-index: var(--z-docked);
+}
+@utility z-dropdown {
+  z-index: var(--z-dropdown);
+}
+@utility z-sticky {
+  z-index: var(--z-sticky);
+}
+@utility z-banner {
+  z-index: var(--z-banner);
+}
+@utility z-overlay {
+  z-index: var(--z-overlay);
+}
+@utility z-modal {
+  z-index: var(--z-modal);
+}
+@utility z-popover {
+  z-index: var(--z-popover);
+}
+@utility z-toast {
+  z-index: var(--z-toast);
+}
+@utility z-tooltip {
+  z-index: var(--z-tooltip);
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-ui);
+    line-height: 1.7;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-selection-bg);
+    color: var(--color-selection-text);
+  }
+
+  /* حلقة تركيز مرئية دائمًا — لا تُزال أبدًا دون بديل. */
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  a {
+    color: var(--color-info);
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--color-primary-deep);
+  }
+
+  [data-theme='dark'] a:hover {
+    color: var(--color-primary-ink);
+  }
+
+  /* شريط تمرير من لوحة النظام. */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-gold);
+    border-radius: 8px;
+    border: 2px solid var(--color-bg);
+  }
+  html {
+    scrollbar-color: var(--color-gold) var(--color-bg);
+  }
+
+  /* أيقونة اتجاهية تنعكس في RTL؛ أيقونات الوسائط والشعارات لا تنعكس. */
+  [dir='rtl'] .icon-flip-rtl {
+    transform: scaleX(-1);
+  }
+
+  /* أرقام جدولية ثابتة العرض (عدّادات، مواقيت). */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

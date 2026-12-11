@@ -1,0 +1,11 @@
+{
+  "films": {
+    "messages": {
+      "empty": "Choose a story from the list to watch it.",
+      "loadFailed": "Could not load this story — try another story or check your internet connection."
+    },
+    "selectLabel": "Choose a story",
+    "selectPlaceholder": "Choose a story",
+    "title": "Quran Stories"
+  }
+}

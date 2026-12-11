@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Environment & secrets — never commit
+.env
+.env.local
+.env.*.local
+
+# Local tooling
+.skills/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+.idea/
+*.local
+
+# Layout-fix evidence (screenshots/geometry, never ship in the archive)
+.fix1-evidence/
+.fix2-evidence/
+.moshaf-evidence/
