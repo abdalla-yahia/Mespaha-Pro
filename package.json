@@ -33,7 +33,7 @@
     "@tanstack/react-virtual": "^3.14.32",
     "axios": "1.22.0",
     "clsx": "^2.1.1",
-    "i18next": "27.2.11",
+    "i18next": "27.2.13",
     "lucide-react": "1.89.0",
     "motion": "15.0.2",
     "react": "19.3.1",
